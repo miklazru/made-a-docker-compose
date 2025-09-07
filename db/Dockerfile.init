@@ -1,0 +1,15 @@
+# Используем базовый образ Python
+FROM python:3.9-slim
+
+# Устанавливаем необходимые зависимости
+RUN pip install psycopg2-binary sqlalchemy
+
+# Копируем скрипт для инициализации базы данных
+COPY ../backend/init_db.py /app/init_db.py
+
+# Устанавливаем рабочую директорию
+WORKDIR /app
+
+# Запускаем скрипт для инициализации базы данных
+CMD ["python", "init_db.py"]
+
